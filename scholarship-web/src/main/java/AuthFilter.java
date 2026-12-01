@@ -1,4 +1,4 @@
-package com.scholarease.web;
+
 
 import java.io.IOException;
 import java.util.Set;
@@ -27,7 +27,7 @@ public class AuthFilter implements Filter {
 
     private static final Set<String> PUBLIC_PATHS = Set.of(
             "/", "/index.html", "/login.html", "/register.html",
-            "/login", "/logout",
+           "/login", "/register", "/logout",
             "/style.css", "/login.css", "/register.css", "/script.js",
             "/login.js", "/register.js", "/favicon.ico");
 

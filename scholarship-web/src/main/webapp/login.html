@@ -1,29 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | ScholarEase</title>
+
     <link rel="stylesheet" href="login.css">
 </head>
 
 <body>
 
+    <!-- Navigation -->
     <header class="navbar">
-        <a href="index.html" class="logo">🎓 ScholarEase</a>
+
+        <a href="index.html" class="logo">
+            🎓 ScholarEase
+        </a>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="index.html">Eligibility Check</a>
             <a href="register.html">Register</a>
             <a href="login.html" class="active">Login</a>
         </nav>
+
     </header>
 
+
+    <!-- Login Section -->
     <main class="login-container">
 
+        <!-- Welcome Panel -->
         <section class="welcome-panel">
+
             <div class="welcome-icon">🎓</div>
 
             <h1>Welcome Back!</h1>
@@ -33,31 +42,46 @@
                 eligibility and manage your applications.
             </p>
 
-            <div class="feature">
-                <span class="feature-icon">✓</span>
-                <div>
-                    <h3>Check Eligibility</h3>
-                    <p>Find scholarships that match your details.</p>
-                </div>
-            </div>
 
             <div class="feature">
+
                 <span class="feature-icon">✓</span>
+
+                <div>
+                    <h3>Check Eligibility</h3>
+                    <p>Check eligibility using your saved academic record.</p>
+                </div>
+
+            </div>
+
+
+            <div class="feature">
+
+                <span class="feature-icon">✓</span>
+
                 <div>
                     <h3>Track Applications</h3>
                     <p>Keep track of your scholarship application status.</p>
                 </div>
+
             </div>
 
+
             <div class="feature">
+
                 <span class="feature-icon">✓</span>
+
                 <div>
                     <h3>Secure Access</h3>
                     <p>Access the features available to your account.</p>
                 </div>
+
             </div>
+
         </section>
 
+
+        <!-- Login Card -->
         <section class="login-card">
 
             <div class="login-heading">
@@ -65,9 +89,12 @@
                 <p>Enter your credentials to continue.</p>
             </div>
 
+
             <form id="loginForm" method="post" action="login">
 
+                <!-- Role -->
                 <div class="form-group">
+
                     <label for="role">Login As</label>
 
                     <select id="role" name="role" required>
@@ -76,9 +103,13 @@
                         <option value="CLERK">Clerk</option>
                         <option value="ADMIN">Admin</option>
                     </select>
+
                 </div>
 
+
+                <!-- Username -->
                 <div class="form-group">
+
                     <label for="username">Username</label>
 
                     <input
@@ -89,12 +120,17 @@
                         autocomplete="username"
                         required
                     >
+
                 </div>
 
+
+                <!-- Password -->
                 <div class="form-group">
+
                     <label for="password">Password</label>
 
                     <div class="password-wrapper">
+
                         <input
                             type="password"
                             id="password"
@@ -112,36 +148,57 @@
                         >
                             Show
                         </button>
+
                     </div>
+
                 </div>
 
+
+                <!-- Form Options -->
                 <div class="form-options">
+
                     <label class="remember-option">
                         <input type="checkbox" id="rememberMe">
                         <span>Remember me</span>
                     </label>
 
-                    <a href="#" id="forgotPassword">Forgot password?</a>
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
                 </div>
 
-                <p id="message" class="message" role="status"
-                   aria-live="polite"></p>
 
+                <!-- Login Message -->
+                <p
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+
+                <!-- Login Button -->
                 <button type="submit" class="login-button">
                     Login
                 </button>
 
             </form>
 
+
             <div class="divider">
                 <span>OR</span>
             </div>
 
+
+            <!-- Register Prompt -->
             <p class="register-prompt">
                 Don't have an account?
                 <a href="register.html">Register here</a>
             </p>
 
+
+            <!-- Back to Home -->
             <p class="back-home">
                 <a href="index.html">← Back to Home</a>
             </p>
@@ -150,7 +207,10 @@
 
     </main>
 
+
+    <!-- Footer -->
     <footer class="footer">
+
         <p>
             © 2026 ScholarEase |
             Scholarship Eligibility Check Register
@@ -161,8 +221,11 @@
             <a href="register.html">Register</a>
             <a href="login.html">Login</a>
         </div>
+
     </footer>
 
+
+    <!-- JavaScript -->
     <script src="login.js"></script>
 
 </body>

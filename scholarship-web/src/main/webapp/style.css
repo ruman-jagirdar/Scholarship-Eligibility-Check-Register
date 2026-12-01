@@ -179,7 +179,7 @@ select {
     font-weight: bold;
 }
 
-/* Simple hero illustration */
+/* Hero illustration */
 .hero-visual {
     display: flex;
     justify-content: center;
@@ -363,14 +363,23 @@ select {
     font-size: 12px;
 }
 
+/* Eligibility action buttons */
 .form-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin-top: 16px;
 }
 
-.form-buttons .btn-primary {
-    flex: 1;
+.form-buttons > button {
+    flex: 0 0 auto !important;
+    margin: 0 24px 12px 0 !important;
+}
+
+.form-buttons > button:last-child {
+    margin-right: 0 !important;
 }
 
 .btn-reset {
@@ -603,6 +612,7 @@ select {
     }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
     .logo {
         font-size: 22px;
@@ -644,11 +654,13 @@ select {
     }
 
     .form-buttons {
-        flex-direction: column;
+        flex-direction: column !important;
+        align-items: stretch !important;
     }
 
-    .form-buttons button {
-        width: 100%;
+    .form-buttons > button {
+        width: 100% !important;
+        margin: 0 0 15px 0 !important;
     }
 
     .register-section {

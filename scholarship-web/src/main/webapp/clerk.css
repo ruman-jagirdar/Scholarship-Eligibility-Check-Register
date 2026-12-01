@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -293,9 +294,9 @@ td {
 }
 
 .action-button {
-    padding: 8px 11px;
+    padding: 10px 16px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     background: #7654c8;
     color: white;
     font-weight: 600;
@@ -336,6 +337,34 @@ td {
 .reject-button {
     background: #ffe3ed;
     color: #b52d58;
+}
+
+/* Academic Records Form */
+
+#academicRecordForm {
+    max-width: 850px;
+}
+
+#academicRecordForm .filters {
+    margin-bottom: 18px;
+}
+
+#academicRecordForm input {
+    width: 100%;
+    min-height: 45px;
+}
+
+#academicRecordForm input:focus {
+    outline: 2px solid #c9b7ff;
+    border-color: #7654c8;
+}
+
+#academicRecordForm button {
+    margin-top: 5px;
+}
+
+#recordMessage {
+    font-size: 13px;
 }
 
 footer {

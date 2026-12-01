@@ -363,15 +363,35 @@ select {
     font-size: 12px;
 }
 
+
+/* Eligibility action buttons */
 .form-buttons {
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
-    gap: 10px;
+    align-items: center;
+    gap: 14px !important;
+    margin-top: 16px;
 }
 
-.form-buttons .btn-primary {
-    flex: 1;
+.form-buttons button {
+    margin: 0 !important;
+    flex: 0 0 auto !important;
 }
+
+/* Keep buttons spaced on smaller screens */
+@media (max-width: 480px) {
+    .form-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px !important;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+}
+
 
 .btn-reset {
     color: #685784;
@@ -663,3 +683,7 @@ select {
         width: 100%;
     }
 }
+
+
+
+

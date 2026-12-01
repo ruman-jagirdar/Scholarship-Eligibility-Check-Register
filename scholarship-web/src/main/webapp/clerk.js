@@ -1,55 +1,83 @@
-const applications = [
-    {
-        id: "APP001",
-        name: "Ananya Sharma",
-        scholarship: "Merit Scholarship",
-        eligibility: "Eligible",
-        status: "Pending"
-    },
-    {
-        id: "APP002",
-        name: "Rahul Kumar",
-        scholarship: "Need Based Scholarship",
-        eligibility: "Eligible",
-        status: "Approved"
-    },
-    {
-        id: "APP003",
-        name: "Priya Reddy",
-        scholarship: "Women Empowerment Scholarship",
-        eligibility: "Not Eligible",
-        status: "Rejected"
-    },
-    {
-        id: "APP004",
-        name: "Arjun Patel",
-        scholarship: "Tech Education Grant",
-        eligibility: "Eligible",
-        status: "Pending"
-    },
-    {
-        id: "APP005",
-        name: "Meera Nair",
-        scholarship: "Merit Scholarship",
-        eligibility: "Eligible",
-        status: "Pending"
-    }
-];
 
+let applications = [];
 let selectedApplicationId = null;
+
+// ======================================
+// Load Applications from Database
+// ======================================
+
+async function loadApplications() {
+    const table = document.getElementById("applicationTable");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="6">Loading applications...</td>
+        </tr>
+    `;
+
+    try {
+        const response = await fetch("clerk-applications");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to fetch applications."
+            );
+        }
+
+        applications = result.applications || [];
+
+        renderApplications();
+
+    } catch (error) {
+        console.error("Error loading applications:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6">
+                    Unable to load applications. Please refresh.
+                </td>
+            </tr>
+        `;
+
+        updateCounts();
+    }
+}
+
+
+// ======================================
+// Get Unique Application ID
+// ======================================
+
+function getApplicationId(app) {
+    return app.registrationId || app.id;
+}
+
+
+// ======================================
+// Display Applications
+// ======================================
 
 function renderApplications() {
     const table = document.getElementById("applicationTable");
-    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
     const filter = document.getElementById("statusFilter").value;
 
     const filtered = applications.filter(app => {
-        const matchesSearch =
-            app.name.toLowerCase().includes(search) ||
-            app.scholarship.toLowerCase().includes(search) ||
-            app.id.toLowerCase().includes(search);
+        const name = (app.name || "").toLowerCase();
+        const usn = (app.usn || "").toLowerCase();
+        const scholarship = (app.scholarship || "").toLowerCase();
 
-        const matchesStatus = filter === "All" || app.status === filter;
+        const matchesSearch =
+            name.includes(search) ||
+            usn.includes(search) ||
+            scholarship.includes(search);
+
+        const matchesStatus =
+            filter === "All" || app.status === filter;
 
         return matchesSearch && matchesStatus;
     });
@@ -59,28 +87,56 @@ function renderApplications() {
     if (filtered.length === 0) {
         table.innerHTML = `
             <tr>
-                <td colspan="6">No matching applications found.</td>
-            </tr>`;
+                <td colspan="6">
+                    No matching applications found.
+                </td>
+            </tr>
+        `;
     } else {
         filtered.forEach(app => {
             const row = document.createElement("tr");
 
-            row.innerHTML = `
-                <td>${app.id}</td>
-                <td>${app.name}</td>
-                <td>${app.scholarship}</td>
-                <td>${app.eligibility}</td>
-                <td>
-                    <span class="status status-${app.status.toLowerCase()}">
-                        ${app.status}
-                    </span>
-                </td>
-                <td>
-                    <button class="action-button"
-                        onclick="reviewApplication('${app.id}')">
-                        Review
-                    </button>
-                </td>`;
+            const values = [
+                getApplicationId(app) || "N/A",
+                app.name || "N/A",
+                app.scholarship || "Not selected",
+                app.eligibility || "Not Checked",
+                app.status || "Pending"
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 4) {
+                    const status = document.createElement("span");
+
+                    status.className =
+                        "status status-" +
+                        String(value).toLowerCase().replace(/\s+/g, "-");
+
+                    status.textContent = value;
+
+                    cell.appendChild(status);
+                } else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            // Review Button
+            const actionCell = document.createElement("td");
+            const reviewButton = document.createElement("button");
+
+            reviewButton.className = "action-button";
+            reviewButton.textContent = "Review";
+
+            reviewButton.addEventListener("click", function () {
+                reviewApplication(getApplicationId(app));
+            });
+
+            actionCell.appendChild(reviewButton);
+            row.appendChild(actionCell);
 
             table.appendChild(row);
         });
@@ -89,84 +145,357 @@ function renderApplications() {
     updateCounts();
 }
 
+
+// ======================================
+// Update Dashboard Statistics
+// ======================================
+
 function updateCounts() {
-    document.getElementById("totalCount").textContent = applications.length;
+    document.getElementById("totalCount").textContent =
+        applications.length;
+
     document.getElementById("pendingCount").textContent =
-        applications.filter(app => app.status === "Pending").length;
+        applications.filter(app =>
+            app.status === "Pending"
+        ).length;
+
     document.getElementById("approvedCount").textContent =
-        applications.filter(app => app.status === "Approved").length;
+        applications.filter(app =>
+            app.status === "Approved"
+        ).length;
+
     document.getElementById("rejectedCount").textContent =
-        applications.filter(app => app.status === "Rejected").length;
+        applications.filter(app =>
+            app.status === "Rejected"
+        ).length;
 }
 
-function reviewApplication(id) {
-    const app = applications.find(item => item.id === id);
 
-    if (!app) return;
+// ======================================
+// Enable / Disable Decision Buttons
+// ======================================
 
-    selectedApplicationId = id;
+function updateDecisionButtons(app) {
+    const approveButton =
+        document.getElementById("approveApplicationButton");
+
+    const rejectButton =
+        document.getElementById("rejectApplicationButton");
+
+    const canDecide =
+        app && app.status === "Pending";
+
+    approveButton.disabled = !canDecide;
+    rejectButton.disabled = !canDecide;
+}
+
+
+// ======================================
+// Review Selected Application
+// ======================================
+
+function reviewApplication(registrationId) {
+    const app = applications.find(item =>
+        String(getApplicationId(item)) === String(registrationId)
+    );
+
+    if (!app) {
+        return;
+    }
+
+    selectedApplicationId = getApplicationId(app);
 
     document.getElementById("reviewMessage").textContent =
-        "Reviewing application " + app.id;
+        "Reviewing application for " + app.name;
 
-    document.getElementById("reviewDetails").innerHTML = `
-        <p><strong>Application ID:</strong> ${app.id}</p>
-        <p><strong>Student:</strong> ${app.name}</p>
-        <p><strong>Scholarship:</strong> ${app.scholarship}</p>
-        <p><strong>Eligibility:</strong> ${app.eligibility}</p>
-        <p><strong>Current Status:</strong> ${app.status}</p>
-        <p><strong>Note:</strong> These are fictional demonstration records.</p>
-        <button class="approve-button"
-            onclick="updateStatus('Approved')">
-            Approve
-        </button>
-        <button class="reject-button"
-            onclick="updateStatus('Rejected')">
-            Reject
-        </button>
-    `;
+    const details = document.getElementById("reviewDetails");
+
+    details.innerHTML = "";
+
+    const fields = [
+        ["Application ID", getApplicationId(app)],
+        ["USN", app.usn],
+        ["Student Name", app.name],
+        ["Scholarship", app.scholarship || "Not selected"],
+        ["Academic Year", app.academicYear || "Not entered"],
+        [
+            "Marks",
+            app.marks == null ? "Not entered" : app.marks + "%"
+        ],
+        [
+            "Attendance",
+            app.attendance == null
+                ? "Not entered"
+                : app.attendance + "%"
+        ],
+        [
+            "Family Income",
+            app.familyIncome == null
+                ? "Not entered"
+                : "₹" + app.familyIncome
+        ],
+        ["Eligibility", app.eligibility || "Not Checked"],
+        ["Application Status", app.status || "Pending"]
+    ];
+
+    fields.forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+
+        paragraph.appendChild(strong);
+        paragraph.appendChild(
+            document.createTextNode(
+                value == null ? "Not available" : String(value)
+            )
+        );
+
+        details.appendChild(paragraph);
+    });
+
+    document.getElementById("decisionMessage").textContent = "";
+
+    updateDecisionButtons(app);
 
     document.getElementById("review").scrollIntoView({
         behavior: "smooth"
     });
 }
 
-function updateStatus(newStatus) {
-    const app = applications.find(
-        item => item.id === selectedApplicationId
-    );
 
-    if (!app) return;
+// ======================================
+// Approve or Reject Application
+// ======================================
 
-    if (app.eligibility !== "Eligible" && newStatus === "Approved") {
-        alert("This sample record is marked not eligible. Review the eligibility rules before approving.");
+async function updateApplicationDecision(decision) {
+    const message =
+        document.getElementById("decisionMessage");
+
+    if (selectedApplicationId == null) {
+        message.textContent =
+            "Please select an application first.";
+
         return;
     }
 
+    const app = applications.find(item =>
+        String(getApplicationId(item)) ===
+        String(selectedApplicationId)
+    );
+
+    if (!app) {
+        message.textContent =
+            "Selected application could not be found.";
+
+        return;
+    }
+
+    if (app.status !== "Pending") {
+        message.textContent =
+            "This application has already been processed.";
+
+        updateDecisionButtons(app);
+
+        return;
+    }
+
+    const decisionText =
+        decision === "Approved" ? "approve" : "reject";
+
     const confirmed = confirm(
-        `Change ${app.id} status to ${newStatus}?`
+        "Are you sure you want to " +
+        decisionText +
+        " this application for " +
+        app.name +
+        "?"
     );
 
-    if (!confirmed) return;
+    if (!confirmed) {
+        return;
+    }
 
-    app.status = newStatus;
+    const approveButton =
+        document.getElementById("approveApplicationButton");
 
-    renderApplications();
-    reviewApplication(app.id);
+    const rejectButton =
+        document.getElementById("rejectApplicationButton");
 
-    alert(
-        "Demo status updated. This change exists only in the current page session and is not saved to a database."
-    );
+    approveButton.disabled = true;
+    rejectButton.disabled = true;
+
+    message.textContent = "Saving clerk decision...";
+
+    try {
+        const response = await fetch("clerk-decision", {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "application/x-www-form-urlencoded"
+            },
+
+            body: new URLSearchParams({
+                registrationId: String(selectedApplicationId),
+                decision: decision
+            }).toString()
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message ||
+                "Unable to save the application decision."
+            );
+        }
+
+        message.textContent =
+            "Application " +
+            decision.toLowerCase() +
+            " successfully.";
+
+        // Reload updated applications from database
+        await loadApplications();
+
+        // Review the same application again
+        reviewApplication(selectedApplicationId);
+
+        document.getElementById("decisionMessage").textContent =
+            "Application " +
+            decision.toLowerCase() +
+            " successfully.";
+
+    } catch (error) {
+        console.error("Application decision error:", error);
+
+        message.textContent =
+            error.message ||
+            "Unable to save the decision. Please try again.";
+
+        updateDecisionButtons(app);
+    }
 }
+
+
+// ======================================
+// Approve and Reject Button Listeners
+// ======================================
+
+document
+    .getElementById("approveApplicationButton")
+    .addEventListener("click", function () {
+        updateApplicationDecision("Approved");
+    });
+
+document
+    .getElementById("rejectApplicationButton")
+    .addEventListener("click", function () {
+        updateApplicationDecision("Rejected");
+    });
+
+
+// ======================================
+// Academic Records: Save to MySQL
+// ======================================
+
+const academicRecordForm =
+    document.getElementById("academicRecordForm");
+
+if (academicRecordForm) {
+    academicRecordForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message =
+            document.getElementById("recordMessage");
+
+        const formData = new FormData(academicRecordForm);
+
+        message.textContent = "Saving academic record...";
+        message.style.color = "#6844bd";
+
+        try {
+            const response = await fetch("academic-record", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded"
+                },
+
+                body: new URLSearchParams(formData).toString()
+            });
+
+            const result = await response.json();
+
+            message.textContent = result.message;
+
+            message.style.color =
+                result.success ? "green" : "red";
+
+            if (result.success) {
+                academicRecordForm.reset();
+
+                await loadApplications();
+            }
+
+        } catch (error) {
+            message.textContent =
+                "Unable to connect to the server. Please try again.";
+
+            message.style.color = "red";
+
+            console.error(error);
+        }
+    });
+}
+
+
+// ======================================
+// Status Filter
+// ======================================
+
+const statusFilter =
+    document.getElementById("statusFilter");
+
+statusFilter.innerHTML = `
+    <option value="All">All Application Statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    <option value="Rejected">Rejected</option>
+`;
+
+
+// ======================================
+// Dashboard Labels and Messages
+// ======================================
+
+const panelDescription =
+    document.querySelector(".panel-heading p");
+
+if (panelDescription) {
+    panelDescription.textContent =
+        "Live scholarship applications fetched from the database.";
+}
+
+
+// ======================================
+// Search Listener
+// ======================================
 
 document.getElementById("searchInput").addEventListener(
     "input",
     renderApplications
 );
 
-document.getElementById("statusFilter").addEventListener(
+statusFilter.addEventListener(
     "change",
     renderApplications
 );
 
-renderApplications();
+
+// ======================================
+// Initial Database Loading
+// ======================================
+
+loadApplications();

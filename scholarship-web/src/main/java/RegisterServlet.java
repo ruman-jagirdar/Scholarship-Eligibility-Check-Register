@@ -1,3 +1,4 @@
+
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -40,8 +41,8 @@ public class RegisterServlet extends HttpServlet {
             "VALUES (?, ?, ?, ?, ?, ?)";
 
         String userSQL =
-            "INSERT INTO app_user (username, password_hash, role) " +
-            "VALUES (?, ?, 'STUDENT')";
+            "INSERT INTO app_user (username, password_hash, role, usn) " +
+            "VALUES (?, ?, 'STUDENT', ?)";
 
         try (Connection con = DBConnection.getConnection()) {
 
@@ -61,6 +62,7 @@ public class RegisterServlet extends HttpServlet {
                 try (PreparedStatement ps = con.prepareStatement(userSQL)) {
                     ps.setString(1, username);
                     ps.setString(2, hashedPassword);
+                    ps.setString(3, usn);
                     ps.executeUpdate();
                 }
 

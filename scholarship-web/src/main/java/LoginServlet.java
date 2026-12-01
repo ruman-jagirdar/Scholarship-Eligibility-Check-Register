@@ -33,9 +33,9 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        String sql =
-            "SELECT user_id, username, password_hash, role " +
-            "FROM app_user WHERE username = ?";
+       String sql =
+    "SELECT user_id, username, password_hash, role, usn " +
+    "FROM app_user WHERE username = ?";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -52,10 +52,14 @@ public class LoginServlet extends HttpServlet {
                     if (BCrypt.checkpw(password, storedHash) &&
                         storedRole.equalsIgnoreCase(role)) {
 
-                        HttpSession session = request.getSession();
-                        session.setAttribute("userId", rs.getInt("user_id"));
-                        session.setAttribute("username", rs.getString("username"));
-                        session.setAttribute("role", storedRole);
+                       HttpSession session = request.getSession();
+session.setAttribute("userId", rs.getInt("user_id"));
+session.setAttribute("username", rs.getString("username"));
+session.setAttribute("role", storedRole);
+
+if (storedRole.equals("STUDENT")) {
+    session.setAttribute("usn", rs.getString("usn"));
+}
 
                         if (storedRole.equals("STUDENT")) {
                             response.sendRedirect("dashboard.html");

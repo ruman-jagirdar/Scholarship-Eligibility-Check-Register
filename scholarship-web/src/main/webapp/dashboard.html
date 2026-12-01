@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +11,7 @@
 
 <header class="topbar">
     <a href="index.html" class="logo">🎓 ScholarEase</a>
+
     <div class="student-info">
         <span id="studentWelcome">Welcome, Student!</span>
         <a href="logout" class="logout">Logout</a>
@@ -17,80 +19,771 @@
 </header>
 
 <div class="layout">
+
     <aside class="sidebar">
         <h3>Student Menu</h3>
+
         <a href="#dashboard" class="active">🏠 Dashboard</a>
-        <a href="index.html">📝 Check Eligibility</a>
+        <a href="#eligibility">📝 Check Eligibility</a>
         <a href="#applications">📋 My Applications</a>
         <a href="#profile">👤 My Profile</a>
         <a href="#notifications">🔔 Notifications</a>
     </aside>
 
     <main class="main-content" id="dashboard">
+
+        <!-- Welcome Section -->
         <section class="welcome">
+
             <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+
             <h1>Welcome to ScholarEase! 🎓</h1>
-            <p>Check your scholarship eligibility and keep track of your applications.</p>
-            <a href="index.html" class="primary-button">Check Eligibility →</a>
+
+            <p>
+                Check your scholarship eligibility and keep track
+                of your applications.
+            </p>
+
+            <a href="#eligibility" class="primary-button">
+                Check Eligibility →
+            </a>
+
         </section>
 
+        <!-- Dashboard Cards -->
         <section class="cards">
+
+            <!-- Student Profile -->
             <article class="card" id="profile">
+
                 <div class="icon">👤</div>
+
                 <h2>My Profile</h2>
+
                 <p>Review your student information.</p>
-                <button onclick="showMessage('Profile details will be connected to the backend.')">
+
+                <button type="button" onclick="loadProfile()">
                     View Profile
                 </button>
+
+                <div id="profileDetails"></div>
+
             </article>
 
+            <!-- Eligibility -->
             <article class="card">
+
                 <div class="icon">✅</div>
+
                 <h2>Check Eligibility</h2>
-                <p>Find out whether you meet scholarship criteria.</p>
-                <a href="index.html" class="card-button">Check Now</a>
+
+                <p>
+                    Check your eligibility using your academic
+                    record stored in ScholarEase.
+                </p>
+
+                <a href="#eligibility" class="card-button">
+                    Check Now
+                </a>
+
             </article>
 
+            <!-- My Applications -->
             <article class="card" id="applications">
+
                 <div class="icon">📋</div>
+
                 <h2>My Applications</h2>
-                <p>Review your scholarship application status.</p>
-                <button onclick="showMessage('Application records will appear after backend integration.')">
+
+                <p>
+                    Review your scholarship application status.
+                </p>
+
+                <button type="button" onclick="loadApplications()">
                     View Applications
                 </button>
+
+                <div id="applicationsDetails"></div>
+
             </article>
 
+            <!-- Notifications -->
             <article class="card" id="notifications">
+
                 <div class="icon">🔔</div>
+
                 <h2>Notifications</h2>
-                <p>Stay informed about scholarship updates.</p>
-                <button onclick="showMessage('Notifications will be available in a future update.')">
-                    View Updates
+
+                <p>
+                    Stay informed about scholarship updates.
+                </p>
+
+                <button type="button" onclick="loadNotifications()">
+                    Refresh Notifications
                 </button>
+
+                <div id="notificationsDetails">
+                    <p>Loading notifications...</p>
+                </div>
+
             </article>
+
         </section>
 
-        <section class="application-panel">
-            <h2>Recent Application Status</h2>
-            <p class="empty-message">
-                You have no application records to display yet.
-                Check your eligibility to get started.
+        <!-- Eligibility Section -->
+        <section class="eligibility-panel" id="eligibility">
+
+            <p class="eyebrow">SCHOLARSHIP CHECK</p>
+
+            <h2>Check My Eligibility</h2>
+
+            <p>
+                Your academic details are already stored in
+                ScholarEase. Click below to check your eligibility.
             </p>
-            <a href="index.html" class="text-link">Check Scholarship Eligibility →</a>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="checkEligibilityButton"
+                onclick="checkStudentEligibility()">
+
+                Check My Eligibility
+
+            </button>
+
+            <div
+                id="eligibilityResult"
+                class="eligibility-result"
+                aria-live="polite">
+            </div>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="registerScholarshipButton"
+                onclick="registerForScholarship()"
+                hidden>
+
+                Register for Scholarship
+
+            </button>
+
+            <div
+                id="registrationMessage"
+                class="registration-message"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+        <!-- Recent Application Status -->
+        <section class="application-panel">
+
+            <h2>Recent Application Status</h2>
+
+            <div id="recentApplicationStatus">
+                <p class="empty-message">
+                    Loading application status...
+                </p>
+            </div>
+
+            <a href="#notifications" class="text-link">
+                View Notifications →
+            </a>
+
         </section>
 
         <footer>
-            <p>© 2026 ScholarEase | Scholarship Eligibility Check Register</p>
-            <p>Empowering Students · Building Brighter Futures</p>
+            <p>
+                © 2026 ScholarEase | Scholarship Eligibility Check Register
+            </p>
+
+            <p>
+                Empowering Students · Building Brighter Futures
+            </p>
         </footer>
+
     </main>
 </div>
 
 <script>
-    function showMessage(message) {
-        alert(message);
-    }
+
+// ==========================================
+// Load Logged-in Student Information
+// ==========================================
+
+fetch("session-info")
+    .then(function (response) {
+
+        if (!response.ok) {
+            throw new Error("Session not found");
+        }
+
+        return response.json();
+    })
+    .then(function (data) {
+
+        document.getElementById("studentWelcome").textContent =
+            "Welcome, " + data.username;
+
+    })
+    .catch(function (error) {
+
+        console.error("Session error:", error);
+
+    });
+
+
+// ==========================================
+// Load Student Profile
+// ==========================================
+
+function loadProfile() {
+
+    const profileDetails =
+        document.getElementById("profileDetails");
+
+    profileDetails.textContent = "Loading profile...";
+
+    fetch("student-profile")
+        .then(function (response) {
+
+            if (!response.ok) {
+                throw new Error(
+                    "Unable to load student profile."
+                );
+            }
+
+            return response.json();
+        })
+        .then(function (data) {
+
+            profileDetails.textContent = "";
+
+            const fields = [
+                ["USN", data.usn],
+                ["Name", data.name],
+                ["Course", data.course],
+                ["Semester", data.semester],
+                ["Category", data.category],
+                ["Contact", data.contact]
+            ];
+
+            fields.forEach(function (field) {
+
+                const paragraph =
+                    document.createElement("p");
+
+                const label =
+                    document.createElement("strong");
+
+                label.textContent = field[0] + ": ";
+
+                paragraph.appendChild(label);
+
+                paragraph.appendChild(
+                    document.createTextNode(
+                        field[1] == null ? "" : field[1]
+                    )
+                );
+
+                profileDetails.appendChild(paragraph);
+
+            });
+
+        })
+        .catch(function (error) {
+
+            profileDetails.textContent = error.message;
+
+        });
+}
+
+
+// ==========================================
+// Check Student Eligibility
+// ==========================================
+
+function checkStudentEligibility() {
+
+    const button =
+        document.getElementById("checkEligibilityButton");
+
+    const resultBox =
+        document.getElementById("eligibilityResult");
+
+    const registerButton =
+        document.getElementById("registerScholarshipButton");
+
+    const registrationMessage =
+        document.getElementById("registrationMessage");
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+
+    resultBox.textContent = "";
+    registerButton.hidden = true;
+    registrationMessage.textContent = "";
+
+    fetch("student-check-eligibility", {
+        method: "POST"
+    })
+    .then(function (response) {
+
+        return response.json().then(function (data) {
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.message ||
+                    "Unable to check eligibility."
+                );
+
+            }
+
+            return data;
+
+        });
+
+    })
+    .then(function (data) {
+
+        resultBox.textContent = "";
+
+        const heading =
+            document.createElement("h3");
+
+        if (data.status === "ELIGIBLE") {
+
+            heading.textContent =
+                "Congratulations! You are eligible.";
+
+            heading.className = "eligible-message";
+
+            resultBox.appendChild(heading);
+
+            const message =
+                document.createElement("p");
+
+            message.textContent =
+                "You meet the eligibility criteria. " +
+                "You can register for this scholarship.";
+
+            resultBox.appendChild(message);
+
+            registerButton.hidden = false;
+
+        } else {
+
+            heading.textContent =
+                "You are not eligible for this scholarship.";
+
+            heading.className = "not-eligible-message";
+
+            resultBox.appendChild(heading);
+
+            const message =
+                document.createElement("p");
+
+            message.textContent =
+                "Please review the following reasons:";
+
+            resultBox.appendChild(message);
+
+        }
+
+        // Display eligibility reasons.
+        if (data.reasons && data.reasons.length > 0) {
+
+            const list =
+                document.createElement("ul");
+
+            data.reasons.forEach(function (reason) {
+
+                const item =
+                    document.createElement("li");
+
+                item.textContent =
+                    reason.message || reason.code;
+
+                list.appendChild(item);
+
+            });
+
+            resultBox.appendChild(list);
+
+        }
+
+    })
+    .catch(function (error) {
+
+        resultBox.textContent = error.message;
+
+    })
+    .finally(function () {
+
+        button.disabled = false;
+
+        button.textContent =
+            "Check My Eligibility";
+
+    });
+}
+
+
+// ==========================================
+// Register for Scholarship
+// ==========================================
+
+function registerForScholarship() {
+
+    const registerButton =
+        document.getElementById(
+            "registerScholarshipButton"
+        );
+
+    const messageBox =
+        document.getElementById(
+            "registrationMessage"
+        );
+
+    registerButton.disabled = true;
+    registerButton.textContent = "Registering...";
+
+    messageBox.textContent = "";
+
+    fetch("student-register", {
+        method: "POST"
+    })
+    .then(function (response) {
+
+        return response.json().then(function (data) {
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.message ||
+                    "Registration failed."
+                );
+
+            }
+
+            return data;
+
+        });
+
+    })
+    .then(function (data) {
+
+        messageBox.textContent =
+            data.message ||
+            "Registration completed successfully.";
+
+        if (data.registered) {
+
+            registerButton.hidden = true;
+
+            loadApplications();
+            loadRecentApplicationStatus();
+            loadNotifications();
+
+        }
+
+    })
+    .catch(function (error) {
+
+        messageBox.textContent = error.message;
+
+    })
+    .finally(function () {
+
+        registerButton.disabled = false;
+
+        registerButton.textContent =
+            "Register for Scholarship";
+
+    });
+}
+
+
+// ==========================================
+// Load Student Applications
+// ==========================================
+
+function loadApplications() {
+
+    const applicationsDetails =
+        document.getElementById("applicationsDetails");
+
+    applicationsDetails.textContent =
+        "Loading applications...";
+
+    fetch("student-applications")
+        .then(function (response) {
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load applications."
+                );
+
+            }
+
+            return response.json();
+
+        })
+        .then(function (data) {
+
+            applicationsDetails.textContent = "";
+
+            if (!data.applications ||
+                data.applications.length === 0) {
+
+                applicationsDetails.textContent =
+                    "You have not registered for any scholarship yet.";
+
+                return;
+
+            }
+
+            data.applications.forEach(function (application) {
+
+                const applicationDiv =
+                    document.createElement("div");
+
+                const heading =
+                    document.createElement("h3");
+
+                heading.textContent =
+                    application.scholarshipName;
+
+                const year =
+                    document.createElement("p");
+
+                year.textContent =
+                    "Academic Year: " +
+                    application.academicYear;
+
+                const status =
+                    document.createElement("p");
+
+                status.textContent =
+                    "Application Status: " +
+                    application.applicationStatus;
+
+                const date =
+                    document.createElement("p");
+
+                date.textContent =
+                    "Registered On: " +
+                    application.registeredOn;
+
+                applicationDiv.appendChild(heading);
+                applicationDiv.appendChild(year);
+                applicationDiv.appendChild(status);
+                applicationDiv.appendChild(date);
+
+                applicationsDetails.appendChild(applicationDiv);
+
+            });
+
+        })
+        .catch(function (error) {
+
+            applicationsDetails.textContent =
+                error.message;
+
+        });
+}
+
+
+// ==========================================
+// Load Student Notifications
+// ==========================================
+
+function loadNotifications() {
+
+    const notificationsDetails =
+        document.getElementById("notificationsDetails");
+
+    notificationsDetails.textContent =
+        "Loading notifications...";
+
+    fetch("student-notifications")
+        .then(function (response) {
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load notifications."
+                );
+
+            }
+
+            return response.json();
+
+        })
+        .then(function (data) {
+
+            notificationsDetails.textContent = "";
+
+            if (!data.notifications ||
+                data.notifications.length === 0) {
+
+                notificationsDetails.textContent =
+                    "No notifications available yet.";
+
+                return;
+
+            }
+
+            data.notifications.forEach(function (notification) {
+
+                const notificationDiv =
+                    document.createElement("div");
+
+                const heading =
+                    document.createElement("h3");
+
+                heading.textContent =
+                    notification.title;
+
+                const message =
+                    document.createElement("p");
+
+                message.textContent =
+                    notification.message;
+
+                const date =
+                    document.createElement("p");
+
+                date.textContent =
+                    notification.date;
+
+                notificationDiv.appendChild(heading);
+                notificationDiv.appendChild(message);
+                notificationDiv.appendChild(date);
+
+                notificationsDetails.appendChild(
+                    notificationDiv
+                );
+
+            });
+
+        })
+        .catch(function (error) {
+
+            notificationsDetails.textContent =
+                error.message;
+
+        });
+}
+
+
+// ==========================================
+// Load Recent Application Status
+// ==========================================
+
+function loadRecentApplicationStatus() {
+
+    const recentStatus =
+        document.getElementById(
+            "recentApplicationStatus"
+        );
+
+    recentStatus.textContent =
+        "Loading application status...";
+
+    fetch("student-applications")
+        .then(function (response) {
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load application status."
+                );
+
+            }
+
+            return response.json();
+
+        })
+        .then(function (data) {
+
+            recentStatus.textContent = "";
+
+            if (!data.applications ||
+                data.applications.length === 0) {
+
+                const message =
+                    document.createElement("p");
+
+                message.className = "empty-message";
+
+                message.textContent =
+                    "You have no registered applications yet. " +
+                    "Check your eligibility to get started.";
+
+                recentStatus.appendChild(message);
+
+                return;
+
+            }
+
+            const application =
+                data.applications[0];
+
+            const heading =
+                document.createElement("h3");
+
+            heading.textContent =
+                application.scholarshipName;
+
+            const year =
+                document.createElement("p");
+
+            year.textContent =
+                "Academic Year: " +
+                application.academicYear;
+
+            const status =
+                document.createElement("p");
+
+            status.textContent =
+                "Application Status: " +
+                application.applicationStatus;
+
+            const date =
+                document.createElement("p");
+
+            date.textContent =
+                "Registered On: " +
+                application.registeredOn;
+
+            recentStatus.appendChild(heading);
+            recentStatus.appendChild(year);
+            recentStatus.appendChild(status);
+            recentStatus.appendChild(date);
+
+        })
+        .catch(function (error) {
+
+            recentStatus.textContent =
+                error.message;
+
+        });
+}
+
+
+// ==========================================
+// Load Dashboard Data on Page Open
+// ==========================================
+
+loadRecentApplicationStatus();
+loadNotifications();
+
 </script>
-<script>
-    // The logged-in user comes from the server session (SessionInfoServlet).
-    fetch("session-info")
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -9,6 +10,8 @@ body {
     background: #f8f6ff;
     color: #29204c;
 }
+
+/* Top Navigation */
 
 .topbar {
     min-height: 78px;
@@ -41,6 +44,12 @@ body {
     color: white;
     text-decoration: none;
 }
+
+.logout:hover {
+    background: #5d3eaa;
+}
+
+/* Main Layout */
 
 .layout {
     display: flex;
@@ -83,6 +92,8 @@ body {
     padding: 32px;
 }
 
+/* Welcome Section */
+
 .welcome {
     padding: 38px;
     border-radius: 18px;
@@ -108,6 +119,8 @@ body {
     line-height: 1.7;
 }
 
+/* Buttons */
+
 .primary-button,
 .card-button {
     display: inline-block;
@@ -120,12 +133,22 @@ body {
     border-radius: 9px;
     font-weight: 600;
     cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.2s;
 }
 
 .primary-button:hover,
 .card-button:hover {
     background: #5d3eaa;
 }
+
+.primary-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Dashboard Cards */
 
 .cards {
     display: grid;
@@ -173,7 +196,76 @@ body {
     color: #6844bd;
     font-weight: 600;
     cursor: pointer;
+    font-family: inherit;
 }
+
+.card button:hover {
+    background: #e1d5ff;
+}
+
+/* Student Eligibility Section */
+
+.eligibility-panel {
+    padding: 30px;
+    margin-bottom: 28px;
+    background: white;
+    border: 1px solid #eee7ff;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(90, 62, 150, 0.04);
+}
+
+.eligibility-panel h2 {
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.eligibility-panel > p:not(.eyebrow) {
+    color: #776b92;
+    line-height: 1.7;
+}
+
+.eligibility-panel .primary-button {
+    margin-top: 20px;
+}
+
+.eligibility-result {
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.eligibility-result h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.eligibility-result p {
+    color: #665b85;
+}
+
+.eligibility-result ul {
+    margin: 12px 0 0 22px;
+    color: #665b85;
+}
+
+.eligibility-result li {
+    margin-bottom: 8px;
+}
+
+.eligible-message {
+    color: #21834a;
+}
+
+.not-eligible-message {
+    color: #b33b46;
+}
+
+.registration-message {
+    margin-top: 15px;
+    color: #665b85;
+    line-height: 1.7;
+}
+
+/* Application Status */
 
 .application-panel {
     padding: 26px;
@@ -193,10 +285,18 @@ body {
 }
 
 .text-link {
+    display: inline-block;
+    margin-top: 15px;
     color: #6844bd;
     font-weight: 600;
     text-decoration: none;
 }
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
 
 footer {
     margin-top: 35px;
@@ -207,7 +307,16 @@ footer {
     line-height: 2;
 }
 
+/* Hide elements until needed */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Tablet and Mobile */
+
 @media (max-width: 800px) {
+
     .layout {
         flex-direction: column;
     }
@@ -235,9 +344,15 @@ footer {
 }
 
 @media (max-width: 520px) {
+
     .topbar {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .student-info {
+        width: 100%;
+        justify-content: space-between;
     }
 
     .cards {
@@ -246,5 +361,9 @@ footer {
 
     .welcome {
         padding: 25px;
+    }
+
+    .eligibility-panel {
+        padding: 22px;
     }
 }

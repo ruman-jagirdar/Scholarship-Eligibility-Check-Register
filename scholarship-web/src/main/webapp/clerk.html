@@ -1,15 +1,19 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ScholarEase | Clerk Dashboard</title>
+
     <link rel="stylesheet" href="clerk.css">
 </head>
 <body>
 
 <header class="topbar">
     <a href="index.html" class="logo">🎓 ScholarEase</a>
+
     <div class="top-actions">
         <span class="role-badge">Clerk Portal</span>
         <a href="logout" class="logout">Logout</a>
@@ -20,58 +24,76 @@
 
     <aside class="sidebar">
         <h3>CLERK MENU</h3>
+
         <a href="#overview" class="active">📊 Dashboard</a>
         <a href="#applications">📋 Applications</a>
+        <a href="#academic-records">📝 Academic Records</a>
         <a href="#review">🔍 Review Records</a>
         <a href="#help">❓ Help & Support</a>
     </aside>
 
     <main class="main-content">
 
+        <!-- Dashboard Overview -->
         <section class="welcome" id="overview">
             <p class="eyebrow">CLERK WORKSPACE</p>
+
             <h1>Application Review Dashboard</h1>
-            <p>Review scholarship applications and keep student records organized.</p>
+
+            <p>
+                Review scholarship applications and keep student records organized.
+            </p>
         </section>
 
+        <!-- Statistics -->
         <section class="stats">
+
             <article class="stat-card">
                 <div class="stat-icon purple">📋</div>
                 <p>Total Applications</p>
-                <h2 id="totalCount">5</h2>
+                <h2 id="totalCount">0</h2>
             </article>
 
             <article class="stat-card">
                 <div class="stat-icon orange">⏳</div>
                 <p>Pending Review</p>
-                <h2 id="pendingCount">3</h2>
+                <h2 id="pendingCount">0</h2>
             </article>
 
             <article class="stat-card">
                 <div class="stat-icon green">✅</div>
                 <p>Approved</p>
-                <h2 id="approvedCount">1</h2>
+                <h2 id="approvedCount">0</h2>
             </article>
 
             <article class="stat-card">
                 <div class="stat-icon pink">❌</div>
                 <p>Rejected</p>
-                <h2 id="rejectedCount">1</h2>
+                <h2 id="rejectedCount">0</h2>
             </article>
+
         </section>
 
+        <!-- Applications -->
         <section class="application-panel" id="applications">
+
             <div class="panel-heading">
                 <div>
                     <h2>Scholarship Application Register</h2>
-                    <p>Search and review the sample application records below.</p>
+                    <p>Search and review scholarship applications.</p>
                 </div>
-                <button class="refresh-button" onclick="renderApplications()">
+
+                <button
+                    type="button"
+                    class="refresh-button"
+                    onclick="loadApplications()"
+                >
                     ↻ Refresh
                 </button>
             </div>
 
             <div class="filters">
+
                 <input
                     type="search"
                     id="searchInput"
@@ -79,12 +101,17 @@
                     aria-label="Search applications"
                 >
 
-                <select id="statusFilter" aria-label="Filter by status">
+                <select
+                    id="statusFilter"
+                    aria-label="Filter by status"
+                >
                     <option value="All">All Statuses</option>
                     <option value="Pending">Pending</option>
+                    <option value="Registered">Registered</option>
                     <option value="Approved">Approved</option>
                     <option value="Rejected">Rejected</option>
                 </select>
+
             </div>
 
             <div class="table-wrapper">
@@ -99,39 +126,175 @@
                             <th>Action</th>
                         </tr>
                     </thead>
+
                     <tbody id="applicationTable"></tbody>
                 </table>
             </div>
 
             <p class="demo-note">
-                Demo data only. This page is not connected to student records or a database.
+                Applications are loaded from the clerk application service.
             </p>
+
         </section>
 
+        <!-- Academic Records -->
+        <section class="application-panel" id="academic-records">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Enter Academic Records</h2>
+                    <p>
+                        Enter student academic details using verified documents.
+                    </p>
+                </div>
+            </div>
+
+            <form id="academicRecordForm">
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="recordUsn"
+                        name="usn"
+                        placeholder="Student USN"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        id="academicYear"
+                        name="academicYear"
+                        placeholder="Academic Year (2026-2027)"
+                        pattern="[0-9]{4}-[0-9]{4}"
+                        required
+                    >
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="number"
+                        id="marks"
+                        name="marks"
+                        placeholder="Marks (%)"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="attendance"
+                        name="attendance"
+                        placeholder="Attendance (%)"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="number"
+                        id="familyIncome"
+                        name="familyIncome"
+                        placeholder="Annual Family Income (₹)"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="activeScholarshipId"
+                        name="activeScholarshipId"
+                        placeholder="Active Scholarship ID (optional)"
+                        min="1"
+                    >
+                </div>
+
+                <button type="submit" class="action-button">
+                    Save Academic Record
+                </button>
+
+                <p id="recordMessage" class="demo-note"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Application Review -->
         <section class="review-panel" id="review">
+
             <h2>Application Review</h2>
+
             <p id="reviewMessage">
                 Select an application and click Review to view its details.
             </p>
-            <div id="reviewDetails" class="review-details"></div>
+
+            <div
+                id="reviewDetails"
+                class="review-details"
+            ></div>
+
+            <div class="review-actions">
+
+                <button
+                    type="button"
+                    id="approveApplicationButton"
+                    class="action-button"
+                    disabled
+                >
+                    Approve Application
+                </button>
+
+                <button
+                    type="button"
+                    id="rejectApplicationButton"
+                    class="action-button"
+                    disabled
+                >
+                    Reject Application
+                </button>
+
+            </div>
+
+            <p
+                id="decisionMessage"
+                class="demo-note"
+            ></p>
+
         </section>
 
+        <!-- Help -->
         <section class="help-panel" id="help">
+
             <h2>Need Help?</h2>
+
             <p>
                 Verify the student details and eligibility information before
                 making a decision. Follow your institution's approval process.
             </p>
+
         </section>
 
+        <!-- Footer -->
         <footer>
-            <p>© 2026 ScholarEase | Scholarship Eligibility Check Register</p>
-            <p>Clerk Interface · Demonstration Version</p>
+            <p>
+                © 2026 ScholarEase | Scholarship Eligibility Check Register
+            </p>
+
+            <p>
+                Clerk Interface · Demonstration Version
+            </p>
         </footer>
 
     </main>
 </div>
 
 <script src="clerk.js"></script>
+
 </body>
 </html>
+```

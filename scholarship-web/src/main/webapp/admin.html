@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ScholarEase | Admin Dashboard</title>
+
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
 <header class="topbar">
     <a href="index.html" class="logo">🎓 ScholarEase</a>
+
     <div class="top-actions">
         <span class="role-badge">Administrator</span>
         <a href="logout" class="logout">Logout</a>
@@ -21,6 +24,7 @@
 
     <aside class="sidebar">
         <h3>ADMIN MENU</h3>
+
         <a href="#overview" class="active">📊 Overview</a>
         <a href="#users">👥 User Management</a>
         <a href="#schemes">🎓 Scholarship Schemes</a>
@@ -31,13 +35,23 @@
 
     <main class="main-content">
 
+        <!-- OVERVIEW -->
+
         <section class="welcome" id="overview">
             <p class="eyebrow">ADMINISTRATOR WORKSPACE</p>
+
             <h1>Welcome to Admin Dashboard 👋</h1>
-            <p>Manage scholarship schemes, review system information, and monitor application activity.</p>
+
+            <p>
+                Manage scholarship schemes, review system information,
+                and monitor application activity.
+            </p>
         </section>
 
+        <!-- DASHBOARD STATISTICS -->
+
         <section class="stats">
+
             <article class="stat-card">
                 <div class="stat-icon purple">👥</div>
                 <p>Total Users</p>
@@ -47,31 +61,38 @@
             <article class="stat-card">
                 <div class="stat-icon blue">🎓</div>
                 <p>Scholarship Schemes</p>
-                <h2 id="schemeCount">3</h2>
+                <h2 id="schemeCount">0</h2>
             </article>
 
             <article class="stat-card">
                 <div class="stat-icon orange">📋</div>
-                <p>Total Applications</p>
-                <h2 id="applicationCount">25</h2>
+                <p>Total Registrations</p>
+                <h2 id="applicationCount">0</h2>
             </article>
 
             <article class="stat-card">
                 <div class="stat-icon green">✅</div>
-                <p>Approved Applications</p>
-                <h2 id="approvedCount">10</h2>
+                <p>Eligible Registrations</p>
+                <h2 id="eligibleCount">0</h2>
             </article>
+
         </section>
 
+        <!-- USER MANAGEMENT -->
+
         <section class="panel" id="users">
+
             <div class="panel-heading">
                 <div>
                     <h2>👥 User Management</h2>
-                    <p>View registered user accounts and their assigned roles.</p>
+                    <p>
+                        View registered user accounts and their assigned roles.
+                    </p>
                 </div>
             </div>
 
             <div class="filters">
+
                 <input
                     type="search"
                     id="userSearch"
@@ -85,6 +106,7 @@
                     <option value="Clerk">Clerk</option>
                     <option value="Admin">Admin</option>
                 </select>
+
             </div>
 
             <div class="table-wrapper">
@@ -97,23 +119,36 @@
                             <th>Status</th>
                         </tr>
                     </thead>
-                    <tbody id="userTable"></tbody>
+
+                    <tbody id="userTable">
+                        <tr>
+                            <td colspan="4">Loading users...</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
-            <p class="note">User records are retrieved from the database.</p>
+            <p class="note">
+                User records are retrieved from the database.
+            </p>
+
         </section>
 
+        <!-- SCHOLARSHIP SCHEMES -->
+
         <section class="panel" id="schemes">
+
             <div class="panel-heading">
                 <div>
                     <h2>🎓 Scholarship Schemes</h2>
-                    <p>Manage sample scholarship scheme records.</p>
+                    <p>Manage scholarship scheme records.</p>
                 </div>
             </div>
 
             <form id="schemeForm" class="scheme-form">
+
                 <label for="schemeName">Scholarship Name</label>
+
                 <input
                     type="text"
                     id="schemeName"
@@ -121,22 +156,30 @@
                     required
                     maxlength="100"
                 >
-                
+
                 <label for="academicYear">Academic Year</label>
-<input
-    type="text"
-    id="academicYear"
-    placeholder="e.g. 2026-2027"
-    pattern="[0-9]{4}-[0-9]{4}"
-    maxlength="9"
-    required
->
+
+                <input
+                    type="text"
+                    id="academicYear"
+                    placeholder="e.g. 2026-2027"
+                    pattern="[0-9]{4}-[0-9]{4}"
+                    maxlength="9"
+                    required
+                >
+
                 <label for="schemeDeadline">Application Deadline</label>
-                <input type="date" id="schemeDeadline" required>
+
+                <input
+                    type="date"
+                    id="schemeDeadline"
+                    required
+                >
 
                 <button type="submit" class="primary-button">
                     + Add Scheme
                 </button>
+
             </form>
 
             <div class="table-wrapper">
@@ -149,20 +192,33 @@
                             <th>Action</th>
                         </tr>
                     </thead>
-                    <tbody id="schemeTable"></tbody>
+
+                    <tbody id="schemeTable">
+                        <tr>
+                            <td colspan="4">Loading scholarship schemes...</td>
+                        </tr>
+                    </tbody>
                 </table>
             </div>
 
-            <p class="note">Changes are temporary and will not be saved to MySQL.</p>
+            <p class="note">
+                Changes are saved to MySQL.
+            </p>
+
         </section>
 
+        <!-- ELIGIBILITY RULES -->
+
         <section class="panel" id="rules">
+
             <h2>⚙️ Eligibility Rules</h2>
+
             <p class="section-description">
                 Current project rule values for the demonstration interface.
             </p>
 
             <div class="rules-grid">
+
                 <article class="rule-card">
                     <span>📚</span>
                     <p>Minimum Marks</p>
@@ -186,60 +242,109 @@
                     <p>Other Active Scholarship</p>
                     <h3>Not Allowed</h3>
                 </article>
+
             </div>
 
             <div class="info-box">
-                <strong>Note:</strong> These values are displayed for reference.
+                <strong>Note:</strong>
+                These values are displayed for reference.
                 Official rules should be maintained and validated by the backend.
-                The application deadline must also be checked against the official scheme deadline.
+                The application deadline must also be checked against the
+                official scheme deadline.
             </div>
+
         </section>
 
+        <!-- APPLICATION REPORTS -->
+
         <section class="panel" id="reports">
+
             <h2>📈 Application Reports</h2>
+
             <p class="section-description">
-                Sample application statistics for the demonstration.
+                Registration and eligibility statistics retrieved from the database.
             </p>
 
             <div class="report-grid">
+
                 <div class="report-card">
-                    <p>Pending Applications</p>
-                    <h3>8</h3>
+                    <p>Total Registrations</p>
+                    <h3 id="totalRegistrationReportCount">0</h3>
                 </div>
+
                 <div class="report-card">
-                    <p>Approved Applications</p>
-                    <h3>10</h3>
+                    <p>Eligible Registrations</p>
+                    <h3 id="eligibleRegistrationCount">0</h3>
                 </div>
+
                 <div class="report-card">
-                    <p>Rejected Applications</p>
-                    <h3>7</h3>
+                    <p>Not Eligible Registrations</p>
+                    <h3 id="notEligibleRegistrationCount">0</h3>
                 </div>
+
             </div>
 
-            <p class="note">These figures are fictional and are not calculated from a database.</p>
-        </section>
-
-        <section class="panel" id="audit">
-            <h2>📝 Audit Logs</h2>
-            <p class="section-description">
-                Audit logs help administrators track important system activities.
+            <p class="note" id="reportMessage">
+                Loading application statistics...
             </p>
 
-            <div class="info-box">
-                No real audit records are available in this frontend demonstration.
-                The Java backend should record actions such as login attempts,
-                rule changes, and application status updates.
-            </div>
         </section>
 
+        <!-- AUDIT LOGS -->
+
+        <section class="panel" id="audit">
+
+            <h2>📝 Audit Logs</h2>
+
+            <p class="section-description">
+                Recent system activities recorded by the backend.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="auditTable">
+                        <tr>
+                            <td colspan="5">Loading audit records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="note" id="auditMessage">
+                Loading audit logs...
+            </p>
+
+        </section>
+
+        <!-- FOOTER -->
+
         <footer>
-            <p>© 2026 ScholarEase | Scholarship Eligibility Check Register</p>
-            <p>Administrator Interface · Demonstration Version</p>
+            <p>
+                © 2026 ScholarEase | Scholarship Eligibility Check Register
+            </p>
+
+            <p>
+                Administrator Interface
+            </p>
         </footer>
 
     </main>
+
 </div>
 
-<script src="admin.js?v=3"></script>
+<script src="admin.js?v=5"></script>
+
 </body>
 </html>
