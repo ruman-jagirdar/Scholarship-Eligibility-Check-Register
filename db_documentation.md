@@ -293,3 +293,83 @@ If any related records exist, deletion is prevented to maintain referential inte
 
 **Importance:** This prevents accidental deletion of scholarship schemes that are still being used by other records.
 
+# ScholarEase – Database Modification Log
+
+**Project:** Scholarship Eligibility Check Register  
+**Date:** 1 December 2026
+
+## 1. Registration Table Modification
+
+Added an application status column to the `registration` table.
+
+```sql
+ALTER TABLE registration
+ADD COLUMN application_status
+VARCHAR(20) NOT NULL DEFAULT 'PENDING';
+```
+
+### Purpose
+To store the current status of each scholarship application.
+
+### Status Values
+- `PENDING`
+- `APPROVED`
+- `REJECTED`
+
+New registrations receive the default status `PENDING`.
+
+## 2. Student and User Account Data
+
+### student table
+Stores student information such as:
+- USN
+- Name
+- Course
+- Semester
+- Category
+- Contact number
+
+### app_user table
+Stores account information such as:
+- User ID
+- Username
+- Password hash
+- Role
+- USN
+
+Passwords are stored as BCrypt hashes instead of plain text.
+
+## 3. Application Status Updates
+- Connected registration records with student and scholarship information.
+- Used academic records and eligibility results when retrieving application details.
+- Updated `application_status` when a clerk approves or rejects an application.
+- Used conditional updates to prevent processing applications that are no longer pending.
+
+## 4. Audit Log
+Used the existing `audit_log` table.
+
+### Existing Columns
+- `audit_id`
+- `user_id`
+- `action`
+- `details`
+- `at_time`
+
+### Existing Activity Types
+- `REGISTRATION_CREATED`
+- `ELIGIBILITY_CHECKED`
+
+### Added Backend Audit Actions
+- `APPLICATION_APPROVED`
+- `APPLICATION_REJECTED`
+
+No new audit table was created. Approval and rejection audit entries should be verified in phpMyAdmin.
+
+## 5. Database Testing
+- Verified student registration records.
+- Verified user account records.
+- Verified application status updates.
+- Checked database connectivity through the Java backend.
+
+**Status:** Database changes and application status workflow completed.
+
