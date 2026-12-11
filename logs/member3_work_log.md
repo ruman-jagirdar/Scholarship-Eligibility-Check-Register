@@ -54,3 +54,32 @@ Entry 7: Eligibility Check and Registration (15-11-2026)
 * Issue: Member 2's classes have no package line, so the Servlets cannot import them. Member 1's EligibilityCheck.java and Member 2's EligibilityEngine.java also both contain the five rules.
 * Solution: The Servlets call Member 2's EligibilityEngine for the decision and read the limits from rule_value. Registration repeats the full check on the server and ignores anything sent by the browser. Asked Member 2 to add a package line. The duplicate rules will be removed during integration.
 * Status: Code written. Testing with the sample students pending.
+
+Entry 8: Frontend Development and Completion (December 2026)
+*Task: Completed the frontend pages for the Scholarship Eligibility Check Register project.
+*Work Done: Created the home, login, registration, student dashboard, clerk and admin pages using HTML, CSS and JavaScript. Added forms, navigation, validation and role-based interfaces.
+*Status: Completed.
+
+Entry 9: Frontend and Backend Integration (December 2026)
+*Task: Integrated the frontend pages with the backend Java Servlets.
+*Work Done: Connected login, registration, dashboard, eligibility checking and logout functionalities with the corresponding backend components. Integrated session handling and role-based access.
+*Status: Completed.
+
+Entry 10: Integration of All Four Engines (December 2026)
+*Task: Integrated all four engines of the project into one application.
+*Work Done:
+  - Engine 1 – Data and Integrity: MySQL database and JDBC.
+  - Engine 2 – Backend Logic and Rules: Java-based eligibility checking and business logic.
+  - Engine 3 – Interface and Access: HTML, CSS, JavaScript and user access.
+  - Engine 4 – Testing and Validation: Test cases and validation.
+*Status: Completed.
+
+Entry 11: Application Build and Deployment Preparation (December 2026)
+*Task: Prepared the integrated project for execution using Maven and Apache Tomcat.
+*Work Done: Coordinated the integrated project structure and prepared the application components for deployment.
+*Status: Integration completed. Runtime deployment and testing status to be recorded separately.
+
+Entry 12: Final Project Integration (December 2026)
+*Task: Completed the integration of the frontend, backend, database and testing components.
+*Work Done: Ensured that the four engines work together as a single project structure, covering user access, registration, eligibility checking and result management.
+*Status: Completed.
