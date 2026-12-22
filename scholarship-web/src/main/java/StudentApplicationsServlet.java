@@ -59,6 +59,7 @@ public class StudentApplicationsServlet extends HttpServlet {
                 + "s.name AS scholarship_name, "
                 + "r.academic_year, "
                 + "r.registered_on, "
+                + "r.application_status, "
                 + "er.status AS eligibility_status "
                 + "FROM registration r "
                 + "JOIN scheme s ON r.scheme_id = s.scheme_id "
@@ -118,7 +119,16 @@ public class StudentApplicationsServlet extends HttpServlet {
                             .append(escapeJson(registeredOn))
                             .append("\",");
 
-                    json.append("\"applicationStatus\":\"REGISTERED\",");
+                    String applicationStatus =
+                            rs.getString("application_status");
+
+                    if (applicationStatus == null || applicationStatus.isBlank()) {
+                        applicationStatus = "PENDING";
+                    }
+
+                    json.append("\"applicationStatus\":\"")
+                            .append(escapeJson(applicationStatus))
+                            .append("\",");
                     
                     json.append("\"eligibilityStatus\":\"")
                             .append(escapeJson(eligibilityStatus))

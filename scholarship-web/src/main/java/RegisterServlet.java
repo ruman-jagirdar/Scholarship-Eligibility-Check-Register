@@ -31,6 +31,38 @@ public class RegisterServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
+        if (usn == null || usn.trim().isEmpty() ||
+            name == null || name.trim().isEmpty() ||
+            course == null || course.trim().isEmpty() ||
+            semester == null || semester.trim().isEmpty() ||
+            category == null || category.trim().isEmpty() ||
+            contact == null || !contact.trim().matches("\\d{10}") ||
+            username == null || username.trim().length() < 4 || username.trim().length() > 30 ||
+            password == null || password.length() < 8) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("Please fill all required fields with valid values.");
+            return;
+        }
+
+        int semesterNum;
+        try {
+            semesterNum = Integer.parseInt(semester.trim());
+            if (semesterNum < 1 || semesterNum > 8) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("Invalid semester.");
+            return;
+        }
+
+        usn = usn.trim();
+        name = name.trim();
+        course = course.trim();
+        category = category.trim();
+        contact = contact.trim();
+        username = username.trim();
+
         // Hash the password before storing it
         String hashedPassword = BCrypt.hashpw(
             password, BCrypt.gensalt()
@@ -53,7 +85,7 @@ public class RegisterServlet extends HttpServlet {
                     ps.setString(1, usn);
                     ps.setString(2, name);
                     ps.setString(3, course);
-                    ps.setInt(4, Integer.parseInt(semester));
+                    ps.setInt(4, semesterNum);
                     ps.setString(5, category);
                     ps.setString(6, contact);
                     ps.executeUpdate();

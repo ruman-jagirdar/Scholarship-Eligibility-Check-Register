@@ -161,6 +161,8 @@ public class StudentRegistrationServlet extends HttpServlet {
                     "SELECT rule_code, limit_value "
                     + "FROM rule_value "
                     + "WHERE scheme_id = ? "
+                    + "AND (effective_from IS NULL "
+                    + "OR effective_from <= CURRENT_DATE()) "
                     + "ORDER BY effective_from DESC, rule_id DESC";
 
             try (PreparedStatement ps =
@@ -181,12 +183,12 @@ public class StudentRegistrationServlet extends HttpServlet {
                 }
             }
 
-            if (!ruleValues.containsKey("R1")
-                    || !ruleValues.containsKey("R2")
-                    || !ruleValues.containsKey("R3")) {
-
-                throw new SQLException(
-                        "Required scholarship rule values are missing.");
+            String[] requiredRules = {"R1", "R2", "R3", "R4", "R5"};
+            for (String code : requiredRules) {
+                if (!ruleValues.containsKey(code)) {
+                    throw new SQLException(
+                            "Required scholarship rule value missing: " + code);
+                }
             }
 
             // 5. Recheck eligibility on the server.

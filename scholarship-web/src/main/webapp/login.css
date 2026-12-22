@@ -434,3 +434,19 @@ footer small {
         transition: none !important;
     }
 }
+
+/* Styles for the class names used in login.html */
+.navbar .logo { color: var(--navy); text-decoration: none; font-size: 25px; font-weight: 800; }
+.navbar nav a { margin-left: 22px; color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 600; }
+.navbar nav a.active { color: var(--purple); }
+.login-container { width: min(1100px, 90%); margin: 35px auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 65px; align-items: center; }
+.welcome-icon { font-size: 42px; }
+.login-heading { text-align: center; margin-bottom: 24px; }
+.login-heading p { color: var(--muted); font-size: 13px; }
+.toggle-password { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); border: none; background: transparent; color: var(--purple); font-weight: 700; cursor: pointer; }
+.form-options { display: flex; justify-content: space-between; font-size: 12px; }
+.form-options a, .register-prompt a, .back-home a, .footer a { color: var(--purple); }
+.remember-option { display: flex; align-items: center; gap: 8px; }
+.divider, .register-prompt, .back-home { text-align: center; color: var(--muted); font-size: 13px; }
+.footer-links a { margin: 0 8px; font-size: 12px; }
+@media (max-width: 850px) { .login-container { grid-template-columns: 1fr; max-width: 560px; gap: 30px; } }

@@ -42,6 +42,8 @@ const errorMessages = {
 function showMessage(text) {
     if (!messageBox) return;
     messageBox.textContent = text;
+    messageBox.classList.add("error");
+    messageBox.style.display = "block";
     messageBox.style.color = "#b52d58";
 }
 

@@ -100,8 +100,10 @@ CREATE TABLE IF NOT EXISTS app_user (
     username VARCHAR(50) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     role ENUM('STUDENT','CLERK','ADMIN') NOT NULL,
+    usn VARCHAR(20) DEFAULT NULL,
     PRIMARY KEY (user_id),
-    UNIQUE KEY username (username)
+    UNIQUE KEY username (username),
+    UNIQUE KEY usn (usn)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_unicode_ci;
 
@@ -141,6 +143,7 @@ CREATE TABLE IF NOT EXISTS registration (
     academic_year VARCHAR(9) NOT NULL,
     result_id INT NOT NULL,
     registered_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    application_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
     PRIMARY KEY (registration_id),
     UNIQUE KEY usn (usn, scheme_id, academic_year),
     KEY fk_registration_scheme (scheme_id, academic_year),
@@ -182,7 +185,7 @@ VALUES
 INSERT INTO scheme
 (scheme_id, name, academic_year, deadline)
 VALUES
-(1, 'Merit Scholarship', '2026-2027', '2026-12-31');
+(1, 'Merit Scholarship', '2026-2027', '2027-03-31');
 
 
 -- 3.3 ACADEMIC RECORDS
@@ -280,6 +283,13 @@ REFERENCES scheme (scheme_id);
 
 ALTER TABLE academic_record
 ADD CONSTRAINT fk_academic_student
+FOREIGN KEY (usn)
+REFERENCES student (usn)
+ON DELETE RESTRICT ON UPDATE CASCADE;
+
+
+ALTER TABLE app_user
+ADD CONSTRAINT fk_app_user_student
 FOREIGN KEY (usn)
 REFERENCES student (usn)
 ON DELETE RESTRICT ON UPDATE CASCADE;
@@ -567,6 +577,19 @@ SELECT
     (SELECT COUNT(*) FROM eligibility_result WHERE scheme_id = 1) AS eligibility_results,
     (SELECT COUNT(*) FROM registration WHERE scheme_id = 1) AS registrations,
     (SELECT COUNT(*) FROM rule_value WHERE scheme_id = 1) AS rules;
+
+-- ============================================================
+-- 11. CREATING CLERK / ADMIN ACCOUNTS (MANUAL SETUP)
+-- ============================================================
+-- Clerk and Admin accounts are not seeded with default passwords.
+-- Generate a BCrypt hash ($2a$...) using jbcrypt, for example:
+--   BCrypt.hashpw("YourStrongPassword", BCrypt.gensalt())
+-- Then run:
+--   INSERT INTO app_user (username, password_hash, role, usn)
+--   VALUES ('clerk_user', '<BCRYPT_HASH>', 'CLERK', NULL);
+--
+--   INSERT INTO app_user (username, password_hash, role, usn)
+--   VALUES ('admin_user', '<BCRYPT_HASH>', 'ADMIN', NULL);
 
 -- END OF DATABASE QUERY FILE
 -- ============================================================

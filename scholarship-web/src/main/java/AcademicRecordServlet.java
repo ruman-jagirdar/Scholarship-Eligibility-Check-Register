@@ -56,7 +56,9 @@ public class AcademicRecordServlet extends HttpServlet {
             double attendance = Double.parseDouble(attendanceText);
             double income = Double.parseDouble(incomeText);
 
-            if (marks < 0 || marks > 100 ||
+            if (!Double.isFinite(marks) || !Double.isFinite(attendance) ||
+                !Double.isFinite(income) ||
+                marks < 0 || marks > 100 ||
                 attendance < 0 || attendance > 100 ||
                 income < 0) {
 
@@ -109,7 +111,7 @@ public class AcademicRecordServlet extends HttpServlet {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             response.getWriter().write(
                 "{\"success\":false,\"message\":\"" +
-                e.getMessage() + "\"}"
+                escape(e.getMessage()) + "\"}"
             );
 
         
@@ -123,6 +125,14 @@ public class AcademicRecordServlet extends HttpServlet {
 
             e.printStackTrace();
         }
+    }
+
+    private String escape(String value) {
+        if (value == null) return "";
+        return value.replace("\\", "\\\\")
+                    .replace("\"", "\\\"")
+                    .replace("\n", "\\n")
+                    .replace("\r", "\\r");
     }
 }
 

@@ -49,7 +49,16 @@ public class LoginServlet extends HttpServlet {
                     String storedHash = rs.getString("password_hash");
                     String storedRole = rs.getString("role");
 
-                    if (BCrypt.checkpw(password, storedHash) &&
+                    boolean passwordOk = false;
+                    if (storedHash != null && storedHash.startsWith("$2")) {
+                        try {
+                            passwordOk = BCrypt.checkpw(password, storedHash);
+                        } catch (IllegalArgumentException ignored) {
+                            passwordOk = false;
+                        }
+                    }
+
+                    if (passwordOk &&
                         storedRole.equalsIgnoreCase(role)) {
 
                        HttpSession session = request.getSession();
