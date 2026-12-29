@@ -140,7 +140,7 @@ The main files associated with my contribution include:
 
 ## 11. Recent Integration Contribution
 
-- Supported integration of the database components with the ScholarEase web application.
+- Supported integration of the database components with the Scholarship Eligibility Check Register web application.
 - Implemented scheme deletion checks to prevent deletion when related database records exist.
 - Tested successful deletion of an unreferenced scheme and prevention of deletion when references exist.
 - Updated database documentation and SQL query records.

@@ -293,7 +293,7 @@ If any related records exist, deletion is prevented to maintain referential inte
 
 **Importance:** This prevents accidental deletion of scholarship schemes that are still being used by other records.
 
-# ScholarEase – Database Modification Log
+# Scholarship Eligibility Check Register – Database Modification Log
 
 **Project:** Scholarship Eligibility Check Register  
 **Date:** 1 December 2026

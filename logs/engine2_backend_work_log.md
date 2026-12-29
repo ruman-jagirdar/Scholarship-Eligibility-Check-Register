@@ -1,7 +1,7 @@
 ﻿# Engine 2 – Backend Work Log
 
 ## Project
-Scholarship Eligibility Check Register (ScholarEase)
+Scholarship Eligibility Check Register
 
 ## Date: 15 November 2026
 

@@ -29,7 +29,9 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 5%;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 5%;
     background: rgba(255, 255, 255, 0.8);
     border-bottom: 1px solid #eee9fa;
 }
@@ -436,7 +438,7 @@ footer small {
 }
 
 /* Styles for the class names used in login.html */
-.navbar .logo { color: var(--navy); text-decoration: none; font-size: 25px; font-weight: 800; }
+.navbar .logo { color: var(--navy); text-decoration: none; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.2; font-weight: 800; }
 .navbar nav a { margin-left: 22px; color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 600; }
 .navbar nav a.active { color: var(--purple); }
 .login-container { width: min(1100px, 90%); margin: 35px auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 65px; align-items: center; }

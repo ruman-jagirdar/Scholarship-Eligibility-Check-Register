@@ -48,7 +48,8 @@ select {
     align-items: center;
     gap: 8px;
     color: #352071;
-    font-size: 25px;
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.2;
     font-weight: 800;
 }
 

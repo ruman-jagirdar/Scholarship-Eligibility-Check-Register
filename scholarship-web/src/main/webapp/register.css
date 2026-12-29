@@ -24,7 +24,8 @@ body {
 
 .logo {
     color: #5428b8;
-    font-size: 25px;
+    font-size: clamp(16px, 1.6vw, 20px);
+    line-height: 1.2;
     font-weight: bold;
     text-decoration: none;
 }

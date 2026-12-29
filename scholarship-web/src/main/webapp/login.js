@@ -1,5 +1,5 @@
 // ========================================
-// ScholarEase Login Page JavaScript
+// Scholarship Eligibility Check Register Login Page JavaScript
 // The server (LoginServlet) checks the username, password and role.
 // This file only helps the user: show/hide password, empty-field check,
 // and showing the error message sent back by the server.

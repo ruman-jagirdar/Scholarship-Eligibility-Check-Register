@@ -60,7 +60,7 @@
 - **Status:** Completed.
 ### Entry 10: Web Application Integration
 - **Date:** 15 November 2026
-- **Task:** Integrated the ScholarEase web application with the existing project.
+- **Task:** Integrated the Scholarship Eligibility Check Register web application with the existing project.
 - **Issue:** Required Java files were stored in an incorrect web application folder.
 - **Solution:** Moved the required AuthFilter and SessionInfoServlet source files into the Maven Java source directory and removed outdated duplicate source files.
 - **Status:** Completed. Maven build successful.
